@@ -269,6 +269,7 @@ body{padding-bottom:56px}
 <a href="/montaz-pieca-gazowego-krakow.html">Montaż</a>
 <a href="/serwis-kotlow-gazowych-krakow.html">Serwis kotłów</a>
 <a href="#dlaczego-my">Dlaczego my</a>
+<a href="#opinie">Opinie</a>
 <a href="#obszar">Zasięg</a>
 <a href="#faq">FAQ</a>
 <a href="#kontakt">Kontakt</a>
@@ -403,6 +404,75 @@ body{padding-bottom:56px}
 </div>
 </div>
 </section>
+
+<!-- OPINIE (z Fixly, aktualizowane codziennie do /opinie.json) -->
+<section id="opinie" class="kgo" hidden>
+  <style>
+    .kgo{--navy:#1e2a3a;--orange:#e86518;--bg:#f6f7f9;--line:#e3e6eb;--muted:#5b6675;background:var(--bg);padding:64px 20px;color:var(--navy)}
+    .kgo-wrap{max-width:1140px;margin:0 auto}
+    .kgo-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px}
+    .kgo-eyebrow{color:var(--orange);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0 0 6px}
+    .kgo h2{margin:0;font-size:clamp(26px,3.4vw,36px);line-height:1.15}
+    .kgo-score{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 20px}
+    .kgo-score b{font-size:38px;line-height:1}
+    .kgo-stars{color:#f5a524;font-size:18px;letter-spacing:2px;line-height:1}
+    .kgo-score small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+    .kgo-score a,.kgo-note a{color:var(--orange);font-weight:600}
+    .kgo-grid{columns:3 320px;column-gap:18px}
+    .kgo-card{break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;margin:0 0 18px}
+    .kgo-card.kgo-feat{border-top:4px solid var(--orange)}
+    .kgo-card p{margin:10px 0 14px;font-size:15.5px;line-height:1.6;color:#2b3645}
+    .kgo-meta{display:flex;align-items:center;gap:10px}
+    .kgo-av{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+    .kgo-meta strong{display:block;font-size:15px}
+    .kgo-meta span{display:block;font-size:13px;color:var(--muted)}
+    .kgo-src{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:12px;display:flex;justify-content:space-between}
+    .kgo-hidden{display:none}
+    .kgo-more{display:block;margin:8px auto 0;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:600;cursor:pointer}
+    .kgo-more:hover{background:var(--orange)}
+    .kgo-note{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
+  </style>
+  <div class="kgo-wrap">
+    <div class="kgo-head">
+      <div>
+        <p class="kgo-eyebrow">Opinie klientów</p>
+        <h2>Co mówią klienci po serwisie</h2>
+      </div>
+      <div class="kgo-score">
+        <b id="kgo-rating">5.0</b>
+        <div>
+          <div class="kgo-stars" aria-hidden="true">★★★★★</div>
+          <small><span id="kgo-count"></span> opinii na <a href="https://fixly.pl/profil/krkgaz" target="_blank" rel="noopener">Fixly.pl</a></small>
+        </div>
+      </div>
+    </div>
+    <div class="kgo-grid" id="kgo-grid"></div>
+    <button class="kgo-more" id="kgo-more" type="button">Pokaż wszystkie opinie</button>
+    <p class="kgo-note">Opinie pobierane automatycznie z profilu <a href="https://fixly.pl/profil/krkgaz" target="_blank" rel="noopener">Krkgaz.pl na Fixly</a>.</p>
+  </div>
+  <script>
+  (function(){
+    var M=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+    function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+    function stars(r){r=Math.round(r||5);return '★★★★★'.slice(0,r)+'☆☆☆☆☆'.slice(0,5-r)}
+    fetch('/opinie.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(data){
+      var list=(data.reviews||[]).slice().sort(function(a,b){return a.d<b.d?1:-1});
+      if(!list.length) return;
+      var feat=list.slice().sort(function(a,b){return b.t.length-a.t.length}).slice(0,6);
+      var rest=list.filter(function(x){return feat.indexOf(x)<0});
+      function card(r,f){var d=new Date(r.d);return '<article class="kgo-card'+(f?' kgo-feat':' kgo-hidden')+'"><div class="kgo-stars">'+stars(r.r)+'</div><p>„'+esc(r.t)+'”</p><div class="kgo-meta"><div class="kgo-av">'+esc(r.n.charAt(0).toUpperCase())+'</div><div><strong>'+esc(r.n)+'</strong><span>'+esc(r.c||'Klient')+'</span></div></div><div class="kgo-src"><span>Opinia z Fixly</span><span>'+(isNaN(d)?'':M[d.getMonth()]+' '+d.getFullYear())+'</span></div></article>'}
+      var g=document.getElementById('kgo-grid'),b=document.getElementById('kgo-more');
+      g.innerHTML=feat.map(function(r){return card(r,1)}).join('')+rest.map(function(r){return card(r,0)}).join('');
+      document.getElementById('kgo-count').textContent=data.count||list.length;
+      document.getElementById('kgo-rating').textContent=Number(data.rating||5).toFixed(1);
+      if(!rest.length) b.style.display='none';
+      b.onclick=function(){g.querySelectorAll('.kgo-hidden').forEach(function(e){e.classList.remove('kgo-hidden')});b.style.display='none'};
+      document.getElementById('opinie').hidden=false;
+    }).catch(function(){});
+  })();
+  </script>
+</section>
+<!-- /OPINIE -->
 
 <!-- AREA -->
 <section class="section area" id="obszar">
