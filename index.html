@@ -367,6 +367,64 @@ body{padding-bottom:56px}
 </div>
 </section>
 
+<!-- GALERIA: Z NASZYCH SERWISÓW -->
+<section id="realizacje" class="kgg">
+  <style>
+    .kgg{background:#fff;padding:72px 20px}
+    .kgg-wrap{max-width:1140px;margin:0 auto}
+    .kgg-head{text-align:center;max-width:640px;margin:0 auto 36px}
+    .kgg-eyebrow{display:inline-block;color:#e86518;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin-bottom:8px}
+    .kgg h2{margin:0 0 12px;font-size:clamp(26px,3.4vw,36px);line-height:1.15}
+    .kgg-head p{color:#5a6a7a;margin:0;line-height:1.7}
+    .kgg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    @media(max-width:760px){.kgg-grid{grid-template-columns:1fr}}
+    .kgg-item{margin:0;background:#f8f9fb;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+    .kgg-item:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.10)}
+    .kgg-item img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover}
+    .kgg-item figcaption{padding:14px 18px;font-size:15px;color:#2c3e50;line-height:1.5}
+    .kgg-item figcaption b{display:block;color:#1e2a3a;margin-bottom:2px}
+    .kgg-lb{position:fixed;inset:0;z-index:500;background:rgba(10,15,22,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+    .kgg-lb.on{display:flex}
+    .kgg-lb img{max-width:100%;max-height:100%;border-radius:10px}
+    .kgg-lb button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+  </style>
+  <div class="kgg-wrap">
+    <div class="kgg-head">
+      <span class="kgg-eyebrow">Z naszych serwisów</span>
+      <h2>Tak wygląda kocioł przed i po przeglądzie</h2>
+      <p>Prawdziwe zdjęcia z naszych wizyt w Krakowie i okolicach. Zaniedbany kocioł zużywa więcej gazu i częściej się psuje.</p>
+    </div>
+    <div class="kgg-grid">
+      <figure class="kgg-item">
+        <img src="/zdjecia/palnik-vaillant-przed-po.webp" width="927" height="800" loading="lazy" alt="Palnik kotła gazowego Vaillant przed i po czyszczeniu podczas przeglądu w Krakowie">
+        <figcaption><b>Czyszczenie palnika Vaillant</b>Palnik przed i po czyszczeniu w trakcie przeglądu.</figcaption>
+      </figure>
+      <figure class="kgg-item">
+        <img src="/zdjecia/brudny-wymiennik-ciepla.webp" width="1253" height="1027" loading="lazy" alt="Zabrudzony wymiennik ciepła w kotle gazowym, znaleziony podczas serwisu">
+        <figcaption><b>Zaniedbany wymiennik ciepła</b>Tak wygląda wymiennik po latach bez przeglądu.</figcaption>
+      </figure>
+      <figure class="kgg-item">
+        <img src="/zdjecia/junkers-przeglad-palnik.webp" width="1050" height="1400" loading="lazy" alt="Podgrzewacz gazowy Junkers rozebrany podczas przeglądu, widoczny palnik z dyszami">
+        <figcaption><b>Przegląd podgrzewacza Junkers</b>Rozebrany do czyszczenia: palnik z dyszami i armatura gazowa.</figcaption>
+      </figure>
+      <figure class="kgg-item">
+        <img src="/zdjecia/komora-spalania-osad.webp" width="1050" height="1400" loading="lazy" alt="Komora spalania kotła gazowego z osadem i korozją, widoczna podczas serwisu">
+        <figcaption><b>Osad w komorze spalania</b>Komora spalania otwarta w trakcie serwisu, z widocznym osadem i korozją.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="kgg-lb" id="kgg-lb" role="dialog" aria-label="Powiększone zdjęcie"><button type="button" aria-label="Zamknij">×</button><img alt=""></div>
+  <script>
+  (function(){
+    var lb=document.getElementById('kgg-lb'),im=lb.querySelector('img');
+    document.querySelectorAll('.kgg-item img').forEach(function(i){i.addEventListener('click',function(){im.src=i.src;im.alt=i.alt;lb.classList.add('on')})});
+    lb.addEventListener('click',function(){lb.classList.remove('on')});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+  })();
+  </script>
+</section>
+<!-- /GALERIA -->
+
 <!-- WHY US -->
 <section class="section why" id="dlaczego-my">
 <div class="section-inner">
